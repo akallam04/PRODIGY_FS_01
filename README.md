@@ -1,6 +1,6 @@
 # Secure User Authentication — PRODIGY_FS_01
 
-A production-grade MERN-stack authentication and user management portal built for the Prodigy InfoTech Full-Stack Development Internship, Task 01.
+A MERN-stack authentication and user management portal built for the Prodigy InfoTech Full-Stack Development Internship, Task 01.
 
 ---
 
@@ -35,7 +35,7 @@ Implements a complete user authentication system with registration, login, JWT-b
 - Member-since date and account age computed from the user's creation timestamp
 
 **Role-Based Access Control**
-- Two roles: user and admin
+- Two roles: user and admin. Every new account starts as a user, and only an admin can change roles
 - Admin-only routes protected on both the frontend (route guards) and backend (middleware)
 - Non-admins are redirected away from admin pages
 
@@ -69,6 +69,8 @@ PRODIGY_FS_01/
 │   ├── routes/
 │   │   ├── authRoutes.js          # register, login, me, profile, password
 │   │   └── userRoutes.js          # dashboard, list, stats, role, delete
+│   ├── scripts/
+│   │   └── seedAdmin.js           # creates the first admin
 │   ├── .env.example
 │   ├── package.json
 │   └── server.js
@@ -118,6 +120,7 @@ cd PRODIGY_FS_01
 cd backend
 npm install
 cp .env.example .env    # fill in your values
+npm run seed            # creates the first admin from SEED_ADMIN_EMAIL and SEED_ADMIN_PASSWORD
 npm run dev             # http://localhost:5050
 ```
 
@@ -142,6 +145,8 @@ PORT=5050
 MONGO_URI=mongodb+srv://<user>:<password>@<cluster>.mongodb.net/prodigy_fs_01
 JWT_SECRET=<long random string>
 JWT_EXPIRE=30d
+SEED_ADMIN_EMAIL=<admin email>
+SEED_ADMIN_PASSWORD=<admin password>
 ```
 
 Generate a secure secret:

@@ -6,7 +6,7 @@ import { useAuth } from '../context/AuthContext';
 const Register = () => {
     const { register } = useAuth();
     const navigate = useNavigate();
-    const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '', role: 'user' });
+    const [form, setForm] = useState({ name: '', email: '', password: '', confirmPassword: '' });
     const [loading, setLoading] = useState(false);
 
     const handleChange = (e) => setForm({ ...form, [e.target.name]: e.target.value });
@@ -21,8 +21,8 @@ const Register = () => {
         }
         setLoading(true);
         try {
-            const { name, email, password, role } = form;
-            await register({ name, email, password, role });
+            const { name, email, password } = form;
+            await register({ name, email, password });
             toast.success('Account created! Welcome aboard.');
             navigate('/dashboard');
         } catch (err) {
@@ -86,13 +86,6 @@ const Register = () => {
                             autoComplete="new-password"
                             required
                         />
-                    </div>
-                    <div className="form-group">
-                        <label>Role</label>
-                        <select name="role" value={form.role} onChange={handleChange}>
-                            <option value="user">User</option>
-                            <option value="admin">Admin</option>
-                        </select>
                     </div>
                     <button type="submit" className="btn btn-primary" disabled={loading}>
                         {loading ? <><span className="spinner" /> Creating account...</> : 'Create Account'}

@@ -20,11 +20,11 @@ const sendUser = (user, statusCode, res) => {
 // POST /api/auth/register
 router.post('/register', async (req, res, next) => {
     try {
-        const { name, email, password, role } = req.body;
+        const { name, email, password } = req.body;
         const existing = await User.findOne({ email });
         if (existing) return res.status(400).json({ success: false, message: 'Email already registered' });
 
-        const user = await User.create({ name, email, password, role });
+        const user = await User.create({ name, email, password });
         sendUser(user, 201, res);
     } catch (err) {
         next(err);
